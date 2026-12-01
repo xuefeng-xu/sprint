@@ -159,7 +159,7 @@ def simulate_tiptoe(dataset, beamw=1):
 
 if __name__ == "__main__":
     parser = ArgumentParser()
-    parser.add_argument("--dataset", default="movielens", type=str, help="Dataset name")
+    parser.add_argument("--dataset", default="cifar60k", type=str, help="Dataset name")
     parser.add_argument(
         "--beamw",
         default=1,

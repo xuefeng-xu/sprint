@@ -29,9 +29,7 @@ pip install -e .
 
 Install [Go](https://golang.org/dl/) (1.22.1 or higher)
 
-3.ii. Download [pianopir](https://github.com/wuwuz/Pacmann/tree/5dc056d75ceaeeedba8cbbd6b0b1c0a00a78b674/pianopir) folder and put it at `./go/pianopir`
-
-3.iii. Download dependencies:
+3.ii. Download dependencies:
 
 ```bash
 go mod tidy
@@ -49,4 +47,10 @@ For Go experiments, see [go/README.md](go/README.md).
 
 Datasets are automatically downloaded from https://huggingface.co/datasets/vecdb/vector and stored in `./dataset/{dataset}/*`.
 
-Plots are saved in `./img/*.pdf`
+## Acknowledgements
+
+Folder [go/pianopir](./go/pianopir/) is copied from [Pacmann/pianopir@5dc056d](https://github.com/wuwuz/Pacmann/tree/5dc056d75ceaeeedba8cbbd6b0b1c0a00a78b674/pianopir)
+
+## License
+
+[MIT License](LICENSE)

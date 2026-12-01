@@ -4,12 +4,11 @@ from pathlib import Path
 from pandas import read_json
 from argparse import ArgumentParser
 from py.search import simulate_search
-from py.tiptoe import simulate_tiptoe
 
 
 if __name__ == "__main__":
     parser = ArgumentParser()
-    parser.add_argument("--dataset", default="movielens", type=str, help="Dataset name")
+    parser.add_argument("--dataset", default="cifar60k", type=str, help="Dataset name")
     args = parser.parse_args()
 
     PROJECT_ROOT = Path(__file__).parent.parent
@@ -191,19 +190,6 @@ if __name__ == "__main__":
     BEAMW = [30, 10, 3]
     cached = 1
 
-    # Tiptoe
-    tiptoe_recall = PROJECT_ROOT / f"result/{args.dataset}/tiptoe.jsonl"
-    if tiptoe_recall.exists():
-        df_tiptoe = read_json(tiptoe_recall, lines=True)
-
-    if "df_tiptoe" not in locals() or (
-        "df_tiptoe" in locals() and df_tiptoe[(df_tiptoe["beamw"] == 1)].empty
-    ):
-        simulate_tiptoe(args.dataset, beamw=1)
-
-    df_tiptoe = read_json(tiptoe_recall, lines=True)
-    tiptoe_recall_10 = df_tiptoe[(df_tiptoe["beamw"] == 1)]["recall@10"].values[0]
-
     fig_pr, ax_pr = plt.subplots(1, len(N0), figsize=(9.5, 3), layout="constrained")
     for i, n0 in enumerate(N0):
         for ls, beamw in zip(["-o", "--v", "-.d"], BEAMW):
@@ -220,13 +206,6 @@ if __name__ == "__main__":
                 ls,
                 label=f"BW={beamw}",
             )
-
-        ax_pr[i].axhline(
-            tiptoe_recall_10,
-            linestyle="--",
-            color="red",
-            label="Tiptoe",
-        )
 
         ax_pr[i].set_xlabel("Search Rounds")
         ax_pr[i].set_ylabel("10-Recall@10")

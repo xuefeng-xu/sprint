@@ -6,7 +6,7 @@ from py.utils.dataloader import load_base, load_query, dataset_path
 
 if __name__ == "__main__":
     parser = ArgumentParser()
-    parser.add_argument("--dataset", default="movielens", type=str, help="Dataset name")
+    parser.add_argument("--dataset", default="cifar60k", type=str, help="Dataset name")
     args = parser.parse_args()
 
     xq = load_query(args.dataset)

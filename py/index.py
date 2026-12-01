@@ -4,7 +4,7 @@ from py.utils import load_base, save_indices, load_indices, hier_balanced_kmeans
 
 def get_common_parser():
     parser = ArgumentParser()
-    parser.add_argument("--dataset", default="movielens", type=str, help="Dataset name")
+    parser.add_argument("--dataset", default="cifar60k", type=str, help="Dataset name")
     parser.add_argument("--n0", default=100, type=int, help="Number of the root node")
     parser.add_argument("--branch", default=2, type=int, help="Tree branching factor")
     return parser
